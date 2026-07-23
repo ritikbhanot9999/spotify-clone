@@ -1,0 +1,319 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Montserrat', sans-serif;
+}
+
+body {
+  background-color: black;
+  color: white;
+  overflow: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: white;
+}
+
+.main {
+  display: flex;
+  height: 100vh;
+  padding: 0.5rem;
+}
+
+.sidebar {
+  background-color: #121212;
+  width: 340px;
+  border-radius: 1rem;
+  margin-right: 0.5rem;
+}
+
+.main-content {
+  background-color: #121212;
+  flex: 1;
+  border-radius: 1rem;
+  overflow: auto;
+  padding: 0 1.5rem 0 1.5rem;
+}
+
+/* Navigation */
+
+.nav {
+  background-color: #121212;
+  border-radius: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100px;
+  padding: 0.5rem 0.75rem;
+}
+
+.nav-option {
+  line-height: 2.5rem;
+  opacity: 0.7;
+  padding: 0.5rem 0.75rem;
+}
+
+.nav-option:hover {
+  opacity: 1;
+}
+
+.nav-option i {
+  font-size: 1.25rem;
+}
+
+.nav-option a {
+  font-size: 1rem;
+  margin-left: 1rem;
+}
+
+/* Library */
+
+.library {
+  background-color: #121212;
+  border-radius: 1rem;
+  height: calc(100% - 110px);
+  margin-top: 0.5rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.icons {
+  display: flex;
+  font-size: 1.25rem;
+}
+
+.icons i {
+  opacity: 0.7;
+  margin-right: 1rem;
+  cursor: pointer;
+}
+
+.icons i:hover {
+  opacity: 1;
+}
+
+/* Playlist Boxes */
+
+.box {
+  background-color: #232323;
+  border-radius: 0.75rem;
+  margin: 1rem 0;
+  padding: 1rem;
+}
+
+.box-p1 {
+  background-color: transparent;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.box-p2 {
+  background-color: transparent;
+  font-size: 0.85rem;
+  opacity: 0.8;
+  margin-top: 0.5rem;
+}
+
+.badge {
+  background-color: white;
+  color: black;
+  border: none;
+  border-radius: 100px;
+  padding: 0.5rem 1rem;
+  font-weight: 700;
+  margin-top: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.dark-badge {
+  background-color: #000;
+  color: #fff;
+}
+
+.badge:hover {
+  transform: scale(1.05);
+}
+
+/* Sticky Navigation */
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  background-color: #121212;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0 1rem 0;
+  z-index: 10;
+}
+
+.sticky-nav-icons {
+  margin-left: 0.75rem;
+}
+
+.sticky-nav-options {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.nav-item {
+  margin-right: 1rem;
+}
+
+@media (max-width: 1000px) {
+  .hide {
+    display: none;
+  }
+}
+
+.card {
+  background-color: #232323;
+  width: 150px;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  margin-left: 1.5rem;
+  margin-top: 1rem;
+}
+
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.card-img {
+  width: 100%;
+  border-radius: 0.5rem;
+}
+
+.card-title {
+  font-weight: 600;
+}
+
+.card-info {
+  font-size: 0.85rem;
+  opacity: 0.5;
+}
+
+.footer {
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.line {
+  width: 90%;
+  height: 50%;
+  border-top: 1px solid white;
+  opacity: 0.4;
+}
+
+/* FIXED: Consolidated .music-player definition */
+.music-player {
+  background-color: black;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 72px;
+  border-top: 1px solid #282828;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+}
+
+.album {
+  width: 25%;
+  padding: 0 1rem;
+}
+
+.player {
+  width: 50%;
+}
+
+.player-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.player-control-icon {
+  height: 1rem;
+  opacity: 0.7;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.player-control-icon:hover {
+  opacity: 1;
+}
+
+.controls {
+  width: 25%;
+  padding: 0 1rem;
+}
+
+.progress-bar {
+  width: 70%;
+  height: 4px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Webkit browsers (Chrome, Safari, Edge) */
+.progress-bar::-webkit-slider-runnable-track {
+  background-color: #ddd;
+  border-radius: 100px;
+  height: 4px;
+}
+
+.progress-bar::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 12px;
+  width: 12px;
+  background: #1bd760;
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+  margin-top: -4px;
+}
+
+/* Firefox */
+.progress-bar::-moz-range-track {
+  background-color: #ddd;
+  border-radius: 100px;
+  height: 4px;
+  border: none;
+}
+
+.progress-bar::-moz-range-thumb {
+  height: 12px;
+  width: 12px;
+  background: #1bd760;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* Focus state for accessibility */
+.progress-bar:focus::-webkit-slider-thumb {
+  box-shadow: 0 0 5px rgba(27, 215, 96, 0.5);
+}
+
+.progress-bar:focus::-moz-range-thumb {
+  box-shadow: 0 0 5px rgba(27, 215, 96, 0.5);
+}
