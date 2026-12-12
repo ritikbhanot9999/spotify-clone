@@ -5,6 +5,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Spotify - Web Player: Music for Everyone</title>
+  <meta name="description" content="Spotify web player UI clone featuring sidebar navigation, playlists, charts, search, and interactive music playback.">
+  <meta property="og:title" content="Spotify - Web Player: Music for Everyone">
+  <meta property="og:description" content="Spotify web player UI clone featuring sidebar navigation, playlists, charts, search, and interactive music playback.">
 
   <link rel="icon" href="logo.png">
 
@@ -14,175 +17,204 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+  <div class="app-shell">
+    <div class="main">
 
-  <div class="main">
-
-    <!-- Sidebar -->
-    <div class="sidebar">
-
-      <!-- Navigation -->
-      <div class="nav">
-        <div class="nav-option active">
-          <i class="fa-solid fa-house"></i>
-          <a href="#">Home</a>
-        </div>
-
-        <div class="nav-option">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <a href="#">Search</a>
-        </div>
-      </div>
-
-      <!-- Library -->
-      <div class="library">
-        <div class="option">
-          <div class="lib-option nav-option">
-            <i class="fa-solid fa-book"></i>
-            <a href="#">Your Library</a>
-          </div>
-
-          <div class="icons">
-            <i class="fa-solid fa-plus"></i>
-            <i class="fa-solid fa-arrow-right"></i>
-          </div>
-        </div>
-
-        <div class="lib-box">
-          <div class="box">
-            <p class="box-p1">Create your first playlist</p>
-            <p class="box-p2">It's easy, we'll help you.</p>
-            <button class="badge">Create Playlist</button>
-          </div>
-
-          <div class="box">
-            <p class="box-p1">Let's find some podcasts to follow</p>
-            <p class="box-p2">We'll keep you updated on new episodes.</p>
-            <button class="badge">Browse Podcasts</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Main Content -->
-    <div class="main-content">
-
-      <div class="sticky-nav">
-        <div class="sticky-nav-icons">
-          <div class="nav-icons">
-            <img src="backward_icon.png" alt="Backward">
-            <img src="forward_icon.png" alt="Forward" class="hide">
-          </div>
-          <div class="sticky-nav-option">
-            <button class="badge nav-items">Explore premium</button>
-            <button class="badge nav-items dark">
-              <i class="fa-regular fa-circle-down" style="margin-right: 5px;"></i>Install app
+      <!-- Sidebar -->
+      <aside class="sidebar" aria-label="Primary Navigation and Library">
+        <nav class="nav" aria-label="Main Menu">
+          <div class="brand-row">
+            <button type="button" class="brand-btn" data-nav="home" aria-label="Spotify Home">
+              <img src="logo.png" alt="Spotify Logo" class="brand-logo" referrerpolicy="no-referrer">
+              <span class="brand-name">Spotify</span>
             </button>
-            <i class="fa-regular fa-user nav-items"></i>
           </div>
-        </div>
-      </div>
+          <button type="button" class="nav-option active" id="nav-home" data-nav="home">
+            <i class="fa-solid fa-house" aria-hidden="true"></i>
+            <span>Home</span>
+          </button>
+          <button type="button" class="nav-option" id="nav-search" data-nav="search">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <span>Search</span>
+          </button>
+        </nav>
 
-      <!-- Content Sections -->
-      <div class="content-wrapper">
+        <section class="library" aria-label="Your Library">
+          <div class="option">
+            <button type="button" class="lib-option nav-option" id="btn-library-home" title="View Your Library">
+              <img src="library_icon.png" alt="" class="lib-icon-img" referrerpolicy="no-referrer">
+              <span>Your Library</span>
+            </button>
 
-        <!-- Recently Played Section -->
-        <section class="content-section">
-          <h2 class="section-title">Recently Played</h2>
-          <div class="cards-container">
-            <div class="card">
-              <img src="card1img.jpeg" alt="Top 50 Global">
-              <p class="card-title">Top 50 - Global</p>
-              <p class="card-info">Your daily updates of the most played tracks</p>
+            <div class="icons">
+              <button type="button" class="icon-btn" id="btn-create-playlist-top" title="Create playlist" aria-label="Create playlist">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="icon-btn" id="btn-toggle-library-expand" title="Expand or collapse library" aria-label="Expand library">
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </button>
             </div>
           </div>
-        </section>
 
-        <!-- Trending Now Section -->
-        <section class="content-section">
-          <h2 class="section-title">Trending now near you</h2>
-          <div class="cards-container">
-            <div class="card">
-              <img src="card2img.jpeg" alt="Top 50 Global">
-              <p class="card-title">Top 50 - Global</p>
-              <p class="card-info">Your daily updates of the most played tracks</p>
-            </div>
-            <div class="card">
-              <img src="card3img.jpeg" alt="Top 50 Global">
-              <p class="card-title">Top 50 - Global</p>
-              <p class="card-info">Your daily updates of the most played tracks</p>
-            </div>
-            <div class="card">
-              <img src="card4img.jpeg" alt="Top 50 Global">
-              <p class="card-title">Top 50 - Global</p>
-              <p class="card-info">Your daily updates of the most played tracks</p>
-            </div>
-            <div class="card">
-              <img src="card3img.jpeg" alt="Top 50 Global">
-              <p class="card-title">Top 50 - Global</p>
-              <p class="card-info">Your daily updates of the most played tracks</p>
-            </div>
+          <div class="library-filter-row" role="tablist" aria-label="Filter library">
+            <button type="button" class="filter-chip active" data-lib-filter="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-chip" data-lib-filter="playlists" role="tab" aria-selected="false">Playlists</button>
+            <button type="button" class="filter-chip" data-lib-filter="podcasts" role="tab" aria-selected="false">Podcasts</button>
+          </div>
+
+          <div class="lib-scroll" id="library-list">
+            <!-- Populated dynamically by app.js -->
           </div>
         </section>
+      </aside>
 
-        <!-- Featured Charts Section -->
-        <section class="content-section">
-          <h2 class="section-title">Featured Charts</h2>
-          <div class="cards-container">
-            <div class="card">
-              <img src="card5img.jpeg" alt="Top 50 Global">
-              <p class="card-title">Top 50 - Global</p>
-              <p class="card-info">Your daily updates of the most played tracks</p>
-            </div>
-            <div class="card">
-              <img src="card6img.jpeg" alt="Top 50 Global">
-              <p class="card-title">Top 50 - Global</p>
-              <p class="card-info">Your daily updates of the most played tracks</p>
-            </div>
-            <div class="card">
-              <img src="card1img.jpeg" alt="Top 50 Global">
-              <p class="card-title">Top 50 - Global</p>
-              <p class="card-info">Your daily updates of the most played tracks</p>
+      <!-- Main Content -->
+      <main class="main-content" id="main-scroll">
+        <header class="sticky-nav">
+          <div class="sticky-nav-icons">
+            <button type="button" class="circle-nav-btn" id="btn-history-back" title="Go back" aria-label="Go back" disabled>
+              <img src="backward_icon.png" alt="Back" referrerpolicy="no-referrer">
+            </button>
+            <button type="button" class="circle-nav-btn hide-sm" id="btn-history-forward" title="Go forward" aria-label="Go forward" disabled>
+              <img src="forward_icon.png" alt="Forward" referrerpolicy="no-referrer">
+            </button>
+
+            <div class="header-search-wrap" id="header-search-wrap" hidden>
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <input type="search" id="global-search-input" placeholder="What do you want to play?" aria-label="Search songs, artists, or podcasts">
+              <button type="button" class="clear-search-btn" id="btn-clear-search" aria-label="Clear search" hidden>
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
             </div>
           </div>
-        </section>
 
-        <div class="footer">
-          <div class="line"></div>
+          <div class="sticky-nav-options">
+            <button type="button" class="badge nav-item" id="btn-explore-premium">Explore Premium</button>
+            <button type="button" class="badge nav-item dark-badge" id="btn-install-app">
+              <i class="fa-regular fa-circle-down" aria-hidden="true"></i>
+              <span>Install App</span>
+            </button>
+            <button type="button" class="circle-nav-btn user-btn" id="btn-user-profile" title="Account & Shortcuts" aria-label="Account and Keyboard Shortcuts">
+              <i class="fa-regular fa-user" aria-hidden="true"></i>
+            </button>
+          </div>
+        </header>
+
+        <!-- Dynamic View Container -->
+        <div class="content-wrapper" id="view-container">
+          <!-- Rendered by app.js -->
         </div>
 
-      </div>
+        <footer class="footer">
+          <div class="footer-inner">
+            <div class="footer-links">
+              <span>Spotify Web Player</span>
+              <span aria-hidden="true">·</span>
+              <button type="button" class="footer-link-btn" id="footer-shortcuts-btn">Keyboard Shortcuts</button>
+              <span aria-hidden="true">·</span>
+              <button type="button" class="footer-link-btn" id="footer-podcasts-btn">Browse Podcasts</button>
+            </div>
+            <div class="line"></div>
+            <p class="footer-copy">Built with Web Audio synthesis for instant browser playback.</p>
+          </div>
+        </footer>
+      </main>
 
-      <!-- Music Player -->
-      <div class="music-player">
-        <div class="album"></div>
-        <div class="player">
-          <div class="player-controls">
-            <img src="player_icon1.png" alt="Previous" class="player-control">
-            <img src="player_icon2.png" alt="Play" class="player-control">
-            <img src="player_icon3.png" alt="Pause" class="player-control active">
-            <img src="player_icon4.png" alt="Next" class="player-control">
-            <img src="player_icon5.png" alt="Repeat" class="player-control">
-          </div>
-          <div class="playback-bar">
-            <span class="curr-time">00:00</span>
-            <input type="range" min="0" max="100" class="progress-bar" step="1">
-            <span class="tot-time">3:44</span>
-          </div>
+      <!-- Queue Drawer -->
+      <aside class="queue-drawer" id="queue-drawer" aria-label="Play Queue" hidden>
+        <div class="queue-header">
+          <h2>Queue</h2>
+          <button type="button" class="icon-btn" id="btn-close-queue" aria-label="Close queue">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
         </div>
-        <div class="controls"></div>
-      </div>
-
+        <div class="queue-body" id="queue-body">
+          <!-- Rendered by app.js -->
+        </div>
+      </aside>
     </div>
 
+    <!-- Bottom Music Player -->
+    <footer class="music-player" aria-label="Playback Controls">
+      <div class="album" id="player-album-info">
+        <div class="album-cover-wrap">
+          <img src="card1img.jpeg" alt="Current track artwork" id="player-cover" class="album-cover" referrerpolicy="no-referrer">
+        </div>
+        <div class="album-meta">
+          <button type="button" class="album-title-btn" id="player-title">Neon Horizon</button>
+          <span class="album-artist" id="player-artist">Kairo &amp; The Waves</span>
+        </div>
+        <button type="button" class="like-btn" id="btn-player-like" aria-label="Save to Liked Songs" title="Save to Liked Songs">
+          <i class="fa-regular fa-heart" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="player">
+        <div class="player-controls">
+          <button type="button" class="control-icon-btn" id="btn-shuffle" title="Enable shuffle" aria-label="Shuffle" aria-pressed="false">
+            <img src="player_icon1.png" alt="Shuffle" class="player-control-icon" referrerpolicy="no-referrer">
+          </button>
+          <button type="button" class="control-icon-btn" id="btn-prev" title="Previous" aria-label="Previous track">
+            <img src="player_icon2.png" alt="Previous" class="player-control-icon" referrerpolicy="no-referrer">
+          </button>
+          <button type="button" class="play-pause-btn" id="btn-play-pause" title="Play" aria-label="Play">
+            <img src="player_icon3.png" alt="" class="play-icon-img" id="play-icon-img" referrerpolicy="no-referrer">
+            <i class="fa-solid fa-pause pause-icon-fa" id="pause-icon-fa" aria-hidden="true" hidden></i>
+          </button>
+          <button type="button" class="control-icon-btn" id="btn-next" title="Next" aria-label="Next track">
+            <img src="player_icon4.png" alt="Next" class="player-control-icon" referrerpolicy="no-referrer">
+          </button>
+          <button type="button" class="control-icon-btn" id="btn-repeat" title="Enable repeat" aria-label="Repeat" data-mode="off">
+            <img src="player_icon5.png" alt="Repeat" class="player-control-icon" referrerpolicy="no-referrer">
+            <span class="repeat-one-badge" id="repeat-one-badge" hidden>1</span>
+          </button>
+        </div>
+
+        <div class="playback-bar">
+          <span class="curr-time tabular-nums" id="curr-time">0:00</span>
+          <input type="range" min="0" max="100" value="0" step="0.5" class="progress-bar" id="progress-bar" aria-label="Seek playback position">
+          <span class="tot-time tabular-nums" id="tot-time">3:44</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="control-icon-btn" id="btn-now-playing-bar" title="Queue" aria-label="Toggle Queue" aria-expanded="false">
+          <img src="play_musicbar.png" alt="" class="musicbar-icon-img" referrerpolicy="no-referrer">
+        </button>
+        <button type="button" class="control-icon-btn" id="btn-mute" title="Mute (M)" aria-label="Mute">
+          <i class="fa-solid fa-volume-high" id="volume-icon" aria-hidden="true"></i>
+        </button>
+        <input type="range" min="0" max="100" value="72" class="volume-bar" id="volume-bar" aria-label="Volume control">
+      </div>
+    </footer>
   </div>
 
+  <!-- Modal Backdrop -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 id="modal-title">Modal Title</h2>
+        <button type="button" class="icon-btn" id="btn-close-modal" aria-label="Close dialog">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Context Menu for Adding to Playlist -->
+  <div class="context-menu" id="playlist-menu" role="menu" hidden></div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="app.js"></script>
 </body>
 
 </html>
